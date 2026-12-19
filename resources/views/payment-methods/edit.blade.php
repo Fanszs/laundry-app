@@ -1,0 +1,22 @@
+
+@extends('layouts.app')
+
+@section('title', 'Edit Metode Pembayaran')
+
+@section('content')
+
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">
+        Edit Metode Pembayaran
+    </h1>
+
+    <p class="mt-1 text-sm text-gray-500">
+        Perbarui informasi metode pembayaran.
+    </p>
+</div>
+
+<div class="max-w-2xl rounded-lg bg-white p-6 shadow">
+    @include('payment-methods._form')
+</div>
+
+@endsection
