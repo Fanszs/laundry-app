@@ -281,7 +281,7 @@ class OrderController extends Controller
 
         $order->load([
             'customer',
-            'items',
+            'items.service.category',
             'createdBy',
             'branch',
         ]);

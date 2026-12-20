@@ -8,6 +8,7 @@ use App\Http\Controllers\BranchPriceController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -56,6 +57,33 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
 
     Route::get('/orders/{order}/print', [OrderController::class, 'print'])
         ->name('orders.print');
+
+        /*
+    |--------------------------------------------------------------------------
+    | Produksi
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/production', [ProductionController::class, 'index'])
+        ->name('production.index');
+
+    Route::get('/production/orders/{order}', [ProductionController::class, 'show'])
+        ->name('production.show');
+
+    Route::post('/production/orders/{order}/items/{item}/advance', [
+        ProductionController::class,
+        'advance'
+    ])->name('production.advance');
+
+    Route::post('/production/orders/{order}/items/{item}/regress', [
+        ProductionController::class,
+        'regress'
+    ])->name('production.regress');
+
+    Route::post('/production/orders/{order}/handover', [
+        ProductionController::class,
+        'handover'
+    ])->name('production.handover');
 
     /*
     |--------------------------------------------------------------------------

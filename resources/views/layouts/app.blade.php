@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,6 +38,12 @@
         $user = auth()->user();
         $role = $user->role->name ?? '';
         $isManager = in_array($role, ['owner', 'admin_cabang']);
+        $canAccessProduction = in_array($role, [
+            'owner',
+            'admin_cabang',
+            'kasir',
+            'operator'
+        ]);
     @endphp
 
     <div class="flex min-h-screen">
@@ -63,19 +68,37 @@
                     🏠 Dashboard
                 </a>
 
+                <!-- Kasir -->
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Kasir
                 </div>
 
                 <a href="{{ route('orders.index') }}"
-                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('orders.*') ? 'bg-slate-700' : '' }}">
+                   class="block px-3 py-2 rounded hover:bg-slate-700
+                   {{ request()->routeIs('orders.*') && !request()->routeIs('orders.create') ? 'bg-slate-700 text-white' : 'text-slate-300' }}">
                     Daftar Order
                 </a>
 
                 <a href="{{ route('orders.create') }}"
-                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('orders.create') ? 'bg-slate-700' : '' }}">
+                   class="block px-3 py-2 rounded hover:bg-slate-700
+                   {{ request()->routeIs('orders.create') ? 'bg-slate-700 text-white' : 'text-slate-300' }}">
                     Buat Order Baru
                 </a>
+
+                <!-- Produksi -->
+                @if ($canAccessProduction)
+                    <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
+                        Produksi
+                    </div>
+
+                    <a href="{{ route('production.index') }}"
+                       class="block px-3 py-2 rounded transition
+                       {{ request()->routeIs('production.*')
+                            ? 'bg-slate-700 text-white'
+                            : 'text-slate-300 hover:bg-slate-700 hover:text-white' }}">
+                        🏭 Papan Produksi
+                    </a>
+                @endif
 
                 <!-- Master Data -->
                 <div class="px-3 pt-5 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -130,15 +153,6 @@
                         : 'text-slate-300 hover:bg-slate-700 hover:text-white' }}">
                     👥 Pelanggan
                 </a>
-
-                <!-- Modul Berikutnya -->
-                <div class="px-3 pt-5 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Modul Berikutnya
-                </div>
-
-                <div class="px-3 py-2 text-xs leading-relaxed text-slate-500">
-                    Kasir & Order, Produksi, Pembayaran, dan Laporan akan diaktifkan pada pertemuan berikutnya.
-                </div>
 
             </nav>
         </aside>

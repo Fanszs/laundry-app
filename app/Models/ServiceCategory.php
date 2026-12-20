@@ -13,11 +13,13 @@ class ServiceCategory extends Model
     protected $fillable = [
         'name',
         'description',
+        'production_stages',
         'sort_order',
         'is_active',
     ];
 
     protected $casts = [
+        'production_stages' => 'array',
         'is_active' => 'boolean',
     ];
 
